@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Recheck — Phishing review desk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1160px,92%);background:#f8f4e9;color:#25251f;font:16px/1.5 system-ui}
+header,.strip,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:3px solid;padding:20px 0}header b{font:bold italic 36px Georgia;letter-spacing:-2px}
+a{color:inherit}small,code,nav,footer{font:13px/1.5 monospace;letter-spacing:.04em}
+h1{font:normal clamp(38px,5vw,72px)/1.02 Georgia;max-width:760px;margin:28px 0 15px;letter-spacing:-.04em}
+em,#rate{color:#992e34}.strip{margin:22px 0 12px;border-block:1px solid;padding:14px 0}
+select,button{padding:10px;font:inherit;color:inherit;background:transparent;border:1px solid #918773;cursor:pointer}
+button:hover,button:focus-visible,button.current{background:#f0d58e}
+main{display:grid;grid-template-columns:1fr 1.4fr .85fr;border-block:1px solid;margin-top:14px}
+section,aside,article{min-width:0;padding:20px 16px}
+section{padding-left:0}article{background:#fffdfa;border-inline:1px solid #ccc1ac;padding:25px}
+h2{font:normal 27px Georgia;margin:6px 0 18px}aside strong{display:block;font:42px Georgia;margin-top:12px}
+#queue{max-height:314px;overflow:auto}
+#queue button{display:flex;width:100%;justify-content:space-between;border-width:0 0 1px;font:14px monospace;padding:11px}
+#decision{display:inline-block;color:#992e34;border:3px double;padding:3px 12px;font:bold 16px monospace;transform:rotate(-4deg)}
+.meter{height:10px;background:#eae5d9;margin:6px 0 17px}.meter div{height:100%;background:#962930}
+#truth{background:#29271f;color:white;padding:12px}
+#curve{display:flex;height:108px;align-items:end;gap:6px}
+#curve button{flex:1;background:#cec3ab;padding:0;border:0;min-width:8px;position:relative}
+#curve button.current{background:#992e34}
+#curve span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font:11px monospace}
+footer{padding:20px 0;color:#645b50}
+@media(max-width:820px){main{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}article{padding:14px}section{padding-right:8px}#queue button{font-size:12px;padding:10px 2px}}
+@media(max-width:560px){main{display:flex;flex-direction:column}#queue{max-height:146px}article{order:-1}.strip label{display:flex;width:100%;align-items:center;justify-content:space-between}}
+</style>
+<header><b>Recheck<span style="color:#9a2d31">.</span></b><small>CYBER DEFENSE &nbsp; / &nbsp; UCI 327</small><a href="./">TraceHarbor ↗</a></header>
+<h1>Which calls deserve<br><em>a second look?</em></h1>
+<div>Review historical phishing classifications. Trade automatic coverage for fewer mistakes among the remaining decisions.</div>
+<div class="strip"><label>Classifier <select id="model"><option>ExtraTrees</option><option>Logistic</option><option>Blend</option></select></label>
+<label>Review target <select id="target"></select></label>
+<button id="download">Export queue ↓</button></div>
+<nav id="summary" aria-live="polite"></nav>
+<main><section><small>01 / HIGHEST UNCERTAINTY</small><h2>Review queue</h2><div id="queue"></div></section>
+<article><nav><code id="case"></code><span id="decision"></span></nav>
+<h2 id="reason"></h2><div id="scores"></div>
+<p id="explain"></p><button id="truth">Reveal dataset label</button><p id="label"></p></article>
+<aside><small>02 / SELECTIVE ERROR</small><strong id="rate"></strong><p id="counts"></p><div id="curve"></div><p style="margin-top:29px">Error by review target (%)</p><small>Pick a bar to replay a different threshold.</small></aside></main>
+<footer>Archived features only · No URLs or live scanning · Review outcomes are unknown
+<a href="https://doi.org/10.24432/C51W2X">UCI Phishing Websites ↗</a><a href="https://github.com/Mustafa-elsherif/TraceHarbor/tree/main/recheck">Methods ↗</a></footer>
+<script type="module" src="desk.mjs"></script></html>
