@@ -1,5 +1,12 @@
 # TraceHarbor
 
+## Real-data tools
+
+- **[BellBudget](https://mustafa-elsherif.github.io/TraceHarbor/bell.html)** replays 17 AWS CloudWatch metrics under a rolling notification cap. [Evaluation and attribution](bellbudget/README.md).
+- **[Recheck](https://mustafa-elsherif.github.io/TraceHarbor/recheck.html)** studies human review on 2,258 held-out phishing records with identical feature vectors kept together. [Model card](recheck/README.md).
+
+## Synthetic incident explorer
+
 [Explore the alerts](https://mustafa-elsherif.github.io/TraceHarbor/) · [Measured results](web/metrics.json) · [MCP tools](server.py) · [Custom integration](SERVICES.md)
 
 TraceHarbor converts ordered request logs into a local SQLite investigation index. An MCP client can inspect alert history, compare training baselines and check neighboring regions. The public dashboard replays the top 50 alerts from a **synthetic** benchmark. No service credentials are required.
