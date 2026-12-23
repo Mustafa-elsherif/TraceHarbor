@@ -25,3 +25,12 @@ At the 99th percentile with a 12-observation cooldown, the MAD rule without a ca
 The pinned commit is checked in the ZIP comment. Source checksums, evaluation samples and ranks at or above 0.95 are stored in web/bell.json. Changing the rank floor requires rebuilding. The export has zero-based positions relative to each held-out suffix.
 
 Photo credit: [Rack with varoius servers](https://commons.wikimedia.org/wiki/File:Rack_with_varoius_servers.jpg), Aaron Hall, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Resized JPEG, metadata removed, displayed cropped. The image retains CC BY-SA 2.0. It illustrates server equipment and is unrelated to the AWS traces.
+
+## Additional deployment and analysis
+
+Serve only the five required files with a non-root container. Build from the repository root in a clean checkout. Validate your chosen base image and pin its digest for production.
+
+    docker build -f bellbudget/Containerfile -t bellbudget .
+    docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 bellbudget
+
+The self-hosted root opens the replay. Run node bellbudget/sweep.mjs to regenerate [the nondominated settings](frontier.json) across 256 policies. A setting is dominated if another matches or beats its coverage with no more notifications or outside pages, with at least one strict improvement. The sweep is retrospective and uses test labels. It cannot be used as an unbiased estimate for a newly selected production policy.

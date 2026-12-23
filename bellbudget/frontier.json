@@ -1,0 +1,140 @@
+{
+  "evaluated": 256,
+  "frontier": [
+    {
+      "model": "Vote",
+      "threshold": 0.995,
+      "cooldown": 1,
+      "budget": 1,
+      "hits": 11,
+      "outside": 60,
+      "sent": 71
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.995,
+      "cooldown": 6,
+      "budget": 1,
+      "hits": 11,
+      "outside": 60,
+      "sent": 71
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.995,
+      "cooldown": 12,
+      "budget": 1,
+      "hits": 11,
+      "outside": 60,
+      "sent": 71
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.995,
+      "cooldown": 24,
+      "budget": 1,
+      "hits": 11,
+      "outside": 60,
+      "sent": 71
+    },
+    {
+      "model": "Forest",
+      "threshold": 0.99,
+      "cooldown": 1,
+      "budget": 1,
+      "hits": 12,
+      "outside": 78,
+      "sent": 90
+    },
+    {
+      "model": "Forest",
+      "threshold": 0.99,
+      "cooldown": 6,
+      "budget": 1,
+      "hits": 12,
+      "outside": 78,
+      "sent": 90
+    },
+    {
+      "model": "Forest",
+      "threshold": 0.99,
+      "cooldown": 12,
+      "budget": 1,
+      "hits": 12,
+      "outside": 78,
+      "sent": 90
+    },
+    {
+      "model": "Forest",
+      "threshold": 0.99,
+      "cooldown": 24,
+      "budget": 1,
+      "hits": 12,
+      "outside": 78,
+      "sent": 90
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.95,
+      "cooldown": 1,
+      "budget": 1,
+      "hits": 13,
+      "outside": 88,
+      "sent": 101
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.95,
+      "cooldown": 6,
+      "budget": 1,
+      "hits": 13,
+      "outside": 88,
+      "sent": 101
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.95,
+      "cooldown": 12,
+      "budget": 1,
+      "hits": 13,
+      "outside": 88,
+      "sent": 101
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.95,
+      "cooldown": 24,
+      "budget": 1,
+      "hits": 13,
+      "outside": 88,
+      "sent": 101
+    },
+    {
+      "model": "Z",
+      "threshold": 0.995,
+      "cooldown": 24,
+      "budget": 3,
+      "hits": 14,
+      "outside": 127,
+      "sent": 149
+    },
+    {
+      "model": "Vote",
+      "threshold": 0.995,
+      "cooldown": 24,
+      "budget": 3,
+      "hits": 15,
+      "outside": 125,
+      "sent": 152
+    },
+    {
+      "model": "Z",
+      "threshold": 0.95,
+      "cooldown": 24,
+      "budget": 3,
+      "hits": 16,
+      "outside": 276,
+      "sent": 307
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY bellbudget/serve.conf /etc/nginx/conf.d/default.conf
+COPY web/bell.html web/bell.json web/notify.mjs web/scope.mjs web/rack.jpg /usr/share/nginx/html/
+USER 101
+EXPOSE 8080
