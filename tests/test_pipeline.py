@@ -17,9 +17,32 @@ class PipelineTests(unittest.TestCase):
         cls.report=index(simulate(), cls.path, True)
         cls.agent=Evidence(cls.path)
 
+    def assert_record(self, actual, expected):
+        """Allow numerical round-off only. Keys, labels and row order stay exact."""
+        self.assertIs(type(actual), type(expected))
+        if isinstance(expected, dict):
+            self.assertEqual(actual.keys(), expected.keys())
+            for k, value in expected.items():
+                self.assert_record(actual[k], value)
+        elif isinstance(expected, list):
+            self.assertEqual(len(actual), len(expected))
+            for a, b in zip(actual, expected):
+                self.assert_record(a, b)
+        elif isinstance(expected, float):
+            self.assertAlmostEqual(actual, expected, delta=1e-10)
+        else:
+            self.assertEqual(actual, expected)
+
+    def test_precision_boundary(self):
+        self.assert_record([1.0 + 1e-15], [1.0])
+        with self.assertRaises(AssertionError):
+            self.assert_record([1.001], [1.0])
+        with self.assertRaises(AssertionError):
+            self.assert_record({'alert': 1}, {'alert': 0})
+
     def test_metrics(self):
         expected=json.loads(Path('web/metrics.json').read_text())
-        self.assertEqual(self.report,expected)
+        self.assert_record(self.report,expected)
 
     def test_bounded_inputs(self):
         for bad in [(-1,'a','b',1,0),(0,'a','b',float('nan'),0),(0,'x','y',1,4)]:
@@ -41,7 +64,7 @@ class PipelineTests(unittest.TestCase):
         cases=json.loads(Path('web/cases.json').read_text())
         for row, expected in zip(self.agent.alerts(50),cases,strict=True):
             actual=self.agent.investigate(row['service'],row['region'],row['minute'])
-            self.assertEqual(actual,expected)
+            self.assert_record(actual,expected)
             self.assertEqual(len(actual['history']),16)
             self.assertEqual(bool(actual['signals']), 'check_peer_regions' in actual['steps'])
         self.assertTrue(any(c['state']=='inconclusive' for c in cases))
