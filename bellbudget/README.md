@@ -34,3 +34,11 @@ Serve only the five required files with a non-root container. Build from the rep
     docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 bellbudget
 
 The self-hosted root opens the replay. Run node bellbudget/sweep.mjs to regenerate [the nondominated settings](frontier.json) across 256 policies. A setting is dominated if another matches or beats its coverage with no more notifications or outside pages, with at least one strict improvement. The sweep is retrospective and uses test labels. It cannot be used as an unbiased estimate for a newly selected production policy.
+
+## Bounded policy agent and read-only MCP
+
+Run python -m bellbudget.agent --budget 12 to print an [audit](audit.json). The input is a target on **mean training pages per stream over the held-out suffix**, separate from the 288-observation rolling cap. For every target stream the agent excludes that entire stream from policy search, evaluates 256 choices on the remaining 16, rejects over-budget choices and ranks alternatives by coverage, outside pages and total pages. No feasible candidate means abstention. It then replays the frozen choice on the excluded stream and flags overruns or coverage regressions before human review. There are no cloud credentials, LLM requests, corrective actions or notification permissions.
+
+On the archived 17 folds the agent hit 15 of 17 windows with 152 pages, 125 outside annotations. The fixed reference hit 14 with 203 pages, 174 outside. Three excluded streams exceeded the 12-page target. This is retrospective cross-stream policy selection on the same benchmark used for exploration. Related cloud metrics may co-vary. No production guarantee or live deployment follows from this test.
+
+After installing the root requirements, configure a local MCP client to launch python -m bellbudget.tools in this repository as a stdio subprocess. Use describe_streams, baseline(name), and review_budget(budget) to inspect the same experiment without shell or arbitrary file inputs.

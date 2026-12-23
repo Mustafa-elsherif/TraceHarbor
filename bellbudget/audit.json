@@ -1,0 +1,430 @@
+{
+  "mode": "offline audit only",
+  "candidate_count": 256,
+  "training_mean_cap": 12,
+  "paired_streams": 17,
+  "summary": {
+    "reference": {
+      "hits": 14,
+      "windows": 17,
+      "pages": 203,
+      "outside": 174
+    },
+    "result": {
+      "hits": 15,
+      "windows": 17,
+      "pages": 152,
+      "outside": 125
+    }
+  },
+  "actions": [
+    {
+      "name": "ec2_cpu_utilization_24ae8d",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 2,
+        "pages": 9,
+        "outside": 6
+      },
+      "result": {
+        "streams": 1,
+        "hits": 2,
+        "windows": 2,
+        "pages": 9,
+        "outside": 6
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_cpu_utilization_53ea38",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 18,
+        "outside": 17
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 12,
+        "outside": 10
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_cpu_utilization_5f5533",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 17,
+        "outside": 15
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 13,
+        "outside": 10
+      },
+      "verdict": "budget exceeded"
+    },
+    {
+      "name": "ec2_cpu_utilization_77c1ca",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 10,
+        "outside": 10
+      },
+      "result": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 8,
+        "outside": 8
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_cpu_utilization_825cc2",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 0,
+        "outside": 0
+      },
+      "result": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 0,
+        "outside": 0
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_cpu_utilization_ac20cd",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 15,
+        "outside": 12
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 8,
+        "outside": 5
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_cpu_utilization_c6585a",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 14,
+        "outside": 14
+      },
+      "result": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 12,
+        "outside": 12
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_cpu_utilization_fe7f93",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 2,
+        "pages": 11,
+        "outside": 9
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 2,
+        "pages": 6,
+        "outside": 5
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_disk_write_bytes_1ef3de",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 17,
+        "outside": 14
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 16,
+        "outside": 14
+      },
+      "verdict": "budget exceeded"
+    },
+    {
+      "name": "ec2_disk_write_bytes_c0d644",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 2,
+        "pages": 13,
+        "outside": 12
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 2,
+        "pages": 12,
+        "outside": 11
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_network_in_257a54",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 0,
+        "outside": 0
+      },
+      "result": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 0,
+        "outside": 0
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "ec2_network_in_5abac7",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 2,
+        "windows": 2,
+        "pages": 17,
+        "outside": 12
+      },
+      "result": {
+        "streams": 1,
+        "hits": 2,
+        "windows": 2,
+        "pages": 11,
+        "outside": 9
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "elb_request_count_8c0756",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 14,
+        "outside": 12
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 12,
+        "outside": 10
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "grok_asg_anomaly",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 20,
+        "outside": 19
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 11,
+        "outside": 9
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "iio_us-east-1_i-a2eb1cd9_NetworkIn",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 5,
+        "outside": 5
+      },
+      "result": {
+        "streams": 1,
+        "hits": 0,
+        "windows": 0,
+        "pages": 3,
+        "outside": 3
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "rds_cpu_utilization_cc0c53",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 2,
+        "windows": 2,
+        "pages": 9,
+        "outside": 5
+      },
+      "result": {
+        "streams": 1,
+        "hits": 2,
+        "windows": 2,
+        "pages": 6,
+        "outside": 2
+      },
+      "verdict": "human review"
+    },
+    {
+      "name": "rds_cpu_utilization_e47b3b",
+      "policy": [
+        "Vote",
+        0.995,
+        24,
+        3
+      ],
+      "reference": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 14,
+        "outside": 12
+      },
+      "result": {
+        "streams": 1,
+        "hits": 1,
+        "windows": 1,
+        "pages": 13,
+        "outside": 11
+      },
+      "verdict": "budget exceeded"
+    }
+  ]
+}
