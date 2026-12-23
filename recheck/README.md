@@ -27,3 +27,7 @@ Uncertainty is 1 − 2 × distance to 0.5. The threshold is the validation quant
     python -m http.server 8000 --directory web --bind 127.0.0.1
 
 The script checks the archive digest. No need to download the data for browser replay. The precomputed file contains retrospective labels. It is an evaluation tool, not a secure examination system.
+
+## Airplane mode
+
+[Download the standalone desk](https://mustafa-elsherif.github.io/TraceHarbor/recheck-offline.html) or run python recheck/pack.py to build it. Open the saved HTML directly in a modern browser. Inline script execution is restricted to a content hash and network data connections are disabled. External attribution links still require a connection.
