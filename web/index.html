@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceHarbor · Alert explorer</title>
+<style>
+:root{color-scheme:dark;--line:#284047;--mint:#71edd3;--muted:#a2b9be}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 4%;max-width:1330px;background:#081416;color:#eafffb;font:16px/1.5 system-ui}
+header,footer,.row,.metrics{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid var(--line)}header b{font-size:22px;letter-spacing:-1px}a{color:var(--mint);text-underline-offset:5px}h1{letter-spacing:-2px;font-size:clamp(34px,4vw,52px);line-height:1.1;margin:36px 0 6px}p,small,footer{color:var(--muted)}p{margin:5px 0 22px}small{font-size:14px}main{display:grid;grid-template-columns:320px 1fr;gap:20px}aside,article,section{background:#0d1e22;border:1px solid var(--line);border-radius:14px;min-width:0;padding:21px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;font-weight:500}button,select{cursor:pointer;background:#12292d;border:1px solid var(--line);color:inherit;border-radius:8px;padding:12px;font:15px system-ui;text-align:left;width:100%}button{margin:4px 0;display:flex;justify-content:space-between;align-items:center}button:hover,button[aria-pressed=true]{border-color:var(--mint);background:#123934}button b{display:block;text-transform:capitalize}button span:last-child{font:15px monospace;color:var(--mint)}
+#queue{max-height:490px;overflow:auto;margin-top:10px;padding-right:5px}
+.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}.metrics b{font:26px monospace;display:block}.row h2{font-size:25px;text-transform:capitalize;margin:0}#state{background:#244743;padding:5px 12px;border-radius:25px;color:var(--mint)}svg{display:block;width:100%;max-height:185px}ol{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0}li{background:#1b3339;border-radius:5px;padding:5px 10px;font-size:14px}section{margin:20px 0}table{width:100%;border-collapse:collapse;text-align:left}td,th{border-bottom:1px solid var(--line);padding:11px 5px}th{color:var(--muted)}footer{border:0;padding-bottom:40px}#peers{font-size:15px}.scroll{overflow:auto}#comparison{min-width:485px}
+@media(max-width:820px){main{grid-template-columns:1fr}#queue{display:flex;gap:8px}button{min-width:190px}article,aside,section{padding:16px}.metrics b{font-size:21px}.metrics{gap:10px}.row h2{font-size:20px}}
+</style></head>
+<body><header><b>≋ TraceHarbor</b><a href="https://github.com/Mustafa-elsherif/TraceHarbor">Run the MCP server</a></header>
+<h1>Alert explorer</h1><p id="subtitle">Loading simulated requests…</p>
+<main><aside><h2>Highest scores</h2><select id="filter" aria-label="Service"><option value="">All services</option></select><div id="queue"></div></aside>
+<article><div class="row"><h2 id="title"></h2><span id="state"></span></div><p id="time"></p>
+<div class="metrics" id="stats"></div><h3>Latency p95 · last 16 minutes</h3>
+<svg id="graph" viewBox="0 0 660 172" role="img" aria-label="Minute latency and baseline"></svg>
+<small>Mint bars show p95 latency. The dashed line marks the training mean.</small>
+<h3>Investigation path</h3><ol></ol><p id="result" role="status"></p><div id="peers"></div></article></main>
+<section><h2>Detector comparison</h2><p>All 2,880 test windows, including 103 injected positive windows. Higher is better.</p>
+<div class="scroll"><table id="comparison"><thead><tr><th>Detector</th><th>Precision</th><th>Recall</th><th>F1</th><th>Avg. precision</th></tr></thead><tbody></tbody></table></div>
+<p>The robust baseline ranks these synthetic spikes more accurately. A different incident pattern may change the result.</p></section>
+<footer>Mustafa ElSherif · Local MCP tools · Synthetic replay<a href="https://github.com/Mustafa-elsherif/TraceHarbor/blob/main/SERVICES.md">Custom integration</a></footer>
+<script type="module" src="app.mjs"></script></body></html>
