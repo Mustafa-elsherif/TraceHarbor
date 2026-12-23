@@ -8,11 +8,12 @@ from pipeline import index
 
 
 class StdioTests(unittest.IsolatedAsyncioTestCase):
+    script = "server.py"
     async def test_session(self):
         with tempfile.TemporaryDirectory() as tmp:
             rows=((i,'search','east',100+i%11,0) for i in range(500))
             index(rows,Path(tmp)/'trace.sqlite')
-            options=StdioServerParameters(command=sys.executable, args=[str(Path('server.py').resolve())],cwd=tmp)
+            options=StdioServerParameters(command=sys.executable, args=[str(Path(self.script).resolve())],cwd=tmp)
             async with stdio_client(options) as (reader,writer):
                 async with ClientSession(reader,writer) as client:
                     await client.initialize()
@@ -24,3 +25,8 @@ class StdioTests(unittest.IsolatedAsyncioTestCase):
                         response=await client.call_tool(name,{} if name=='list_alerts' else key)
                         self.assertFalse(response.isError)
                     self.assertTrue((await client.call_tool('list_alerts',{'limit':51})).isError)
+
+
+@unittest.skipUnless(Path('TraceHarbor.pyz').exists(), 'Run python bundle.py first')
+class BundleTests(StdioTests):
+    script = 'TraceHarbor.pyz'

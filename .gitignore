@@ -11,3 +11,6 @@ __pycache__/
 *.zip
 node_modules/
 .DS_Store
+
+*.pyz
+*.pyz.sha256

@@ -34,6 +34,8 @@ The first pipeline run creates `trace.sqlite`. Existing indexes are protected ag
 
 ## Connect an MCP client
 
+A [release](https://github.com/Mustafa-elsherif/TraceHarbor/releases) includes a Python zip application. Install the pinned requirements and point your client at `TraceHarbor.pyz` instead of `server.py` to use it. The bundle contains the local tool code only. Keep the database separate. Build your own with `python bundle.py` and verify the published archive against its accompanying SHA-256 file.
+
 Set the server working directory to the repository containing your locally generated `trace.sqlite`. Use absolute paths for the interpreter and script. The configuration shape depends on your client.
 
 ```json
