@@ -30,6 +30,12 @@ def package(source):
     template = template.replace(
         '<a href="recheck-offline.html" download>Offline copy ↓</a>', ""
     )
+    font = base64.b64encode((source / "newsreader.woff2").read_bytes()).decode()
+    terms = (source / "newsreader-LICENSE.txt").read_text()
+    template = template.replace(
+        "url(newsreader.woff2)", f"url(data:font/woff2;base64,{font})"
+    ).replace("connect-src \x27none\x27", "font-src data:; connect-src \x27none\x27")
+    template = template.replace("</html>", f"<!-- {terms} -->\n</html>")
     return template.replace(
         '<script type="module" src="desk.mjs"></script>',
         f'<script type="module">{script}</script>',
