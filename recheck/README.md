@@ -1,5 +1,7 @@
 # Recheck · selective phishing classification
 
+[Inspect the executed threshold audit](study.ipynb)
+
 [Try the review desk](https://mustafa-elsherif.github.io/TraceHarbor/recheck.html)
 
 ![Actual browser capture of the review queue](../docs/recheck.jpg)

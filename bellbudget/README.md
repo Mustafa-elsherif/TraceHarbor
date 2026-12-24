@@ -1,5 +1,7 @@
 # BellBudget · bounded incident notifications
 
+[Inspect the executed budget sensitivity study](study.ipynb)
+
 [Run the CloudWatch replay](https://mustafa-elsherif.github.io/TraceHarbor/bell.html)
 
 ![Actual browser capture of the metric traces](../docs/bell.jpg)
