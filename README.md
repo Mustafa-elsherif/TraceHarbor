@@ -1,5 +1,11 @@
 # TraceHarbor
 
+**Finds the minutes when a service went wrong, and lets an AI assistant look into them without giving it the keys.**
+
+[**Explore the alerts**](https://mustafa-elsherif.github.io/TraceHarbor/) · [CloudWatch replay](https://mustafa-elsherif.github.io/TraceHarbor/bell.html) · [Phishing review](https://mustafa-elsherif.github.io/TraceHarbor/recheck.html) · [Connect an MCP client](#connect-an-mcp-client)
+
+[![The alert explorer: a list of alerts, and one of them with its latency against the usual](docs/explorer.webp)](https://mustafa-elsherif.github.io/TraceHarbor/)
+
 ## Real-data tools
 
 - **[BellBudget](https://mustafa-elsherif.github.io/TraceHarbor/bell.html)** replays 17 AWS CloudWatch metrics under a rolling notification cap. [Evaluation and attribution](bellbudget/README.md).
@@ -7,7 +13,7 @@
 
 ## Synthetic incident explorer
 
-[Explore the alerts](https://mustafa-elsherif.github.io/TraceHarbor/) · [Measured results](web/metrics.json) · [MCP tools](server.py) · [Custom integration](SERVICES.md)
+[Measured results](web/metrics.json) · [MCP tools](server.py) · [Custom integration](SERVICES.md)
 
 TraceHarbor converts ordered request logs into a local SQLite investigation index. An MCP client can inspect alert history, compare training baselines and check neighboring regions. The public dashboard replays the top 50 alerts from a **synthetic** benchmark. No service credentials are required.
 
