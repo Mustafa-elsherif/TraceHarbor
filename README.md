@@ -21,6 +21,8 @@ TraceHarbor converts ordered request logs into a local SQLite investigation inde
 
 **1,107,284 requests → 8,640 minute windows → 2,880 held-out windows.** There were 103 positive test windows in six injected incidents. Every method uses the same time boundaries.
 
+![A simple rule beats the forest here. F1 on injected faults. Both are shown.](docs/diagrams/results.webp)
+
 | Detector | Precision | Recall | F1 | Average precision |
 | --- | ---: | ---: | ---: | ---: |
 | Isolation Forest | 0.660 | 0.680 | 0.670 | 0.757 |
@@ -84,6 +86,8 @@ minute,service,region,latency_ms,error
 The example shows two rows only. Every service-region pair needs continuous minutes from 0 through at least 480, in chronological order. Service and region begin with a lowercase letter followed by up to 31 lowercase letters, digits, underscores or hyphens. Latency ranges from 0 to 600,000 ms, error is 0 or 1. Limits are 128 groups, 10,000 minutes and 10,000 requests per group per minute. Gaps fail validation. A minute with no requests needs a different ingestion policy.
 
 ## Architecture and controls
+
+![How it works. Requests: One minute at a time in memory. Aggregates: Count, p95 and error share, on disk. Isolation Forest: One for each service and region (Below the threshold: quiet). Alert: The minute, and how far off it was. Investigator: Fixed queries only, read-only, with its evidence.](docs/diagrams/how-it-works.webp)
 
 - **Data engineering** — [pipeline.py](pipeline.py) keeps a single minute of raw requests in memory, computes count, p95 and error fraction, then writes indexed aggregates to disk. Fitting loads one group of aggregates at a time. This is single-node processing.
 - **Unsupervised learning** — One 96-tree Isolation Forest per group. Minutes 0–359 fit the model, 360–479 determine a 99th percentile threshold, and 480 onward are scored. Ratios above one trigger an alert. Injected labels are excluded from fitting.
